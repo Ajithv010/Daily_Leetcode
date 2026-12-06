@@ -2,16 +2,15 @@ import java.util.HashSet;
 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
+        HashSet<Integer> value = new HashSet<>();
 
-        HashSet<Integer> set = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
 
-        for (int num : nums) {
-
-            if (set.contains(num)) {
+            if (value.contains(nums[i])) {
                 return true;
             }
 
-            set.add(num);
+            value.add(nums[i]);
         }
 
         return false;
